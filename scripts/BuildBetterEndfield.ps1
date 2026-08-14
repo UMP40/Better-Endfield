@@ -36,6 +36,7 @@ if (-not (Test-Path -LiteralPath $vswhere)) {
 
 $msbuild = & $vswhere -latest -products * `
     -requires Microsoft.Component.MSBuild `
+    -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
     -find "MSBuild\**\Bin\MSBuild.exe" |
     Select-Object -First 1
 if (-not $msbuild) {
